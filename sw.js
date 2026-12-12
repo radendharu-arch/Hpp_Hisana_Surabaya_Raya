@@ -2,7 +2,7 @@
 // Tujuannya bikin web ini bisa di-install (PWA) dan tetap kebuka kalau sinyal putus.
 // Network-first: selalu ambil versi terbaru dulu; cache cuma cadangan offline.
 // Request ke domain lain (Google Sheet, font, CDN) tidak disentuh, jadi data tetap live.
-const CACHE_NAME = 'hpp-hisana-v1';
+const CACHE_NAME = 'hpp-hisana-v2';
 const SHELL = [
   './',
   './index.html',

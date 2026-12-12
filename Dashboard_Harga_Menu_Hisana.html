@@ -542,12 +542,12 @@ renderAll(); loadHppSheet();
    Dijalankan setelah DOMContentLoaded supaya TEMPLATE (Download HTML Terbaru) tetap menyimpan gerbang PIN dalam keadaan terkunci. */
 document.addEventListener('DOMContentLoaded',()=>{
   const PIN='Hisana2026',g=document.getElementById('gate'),pin=document.getElementById('pin');
-  let ok=false;try{ok=sessionStorage.getItem('hppOk')==='1'}catch(_){}
+  let ok=false;try{ok=sessionStorage.getItem('hppOk')==='h2'}catch(_){}
   if(ok){g.hidden=true;return}
   setTimeout(()=>pin.focus(),50);
   document.getElementById('gateForm').addEventListener('submit',e=>{
     e.preventDefault();
-    if(pin.value===PIN){try{sessionStorage.setItem('hppOk','1')}catch(_){}g.hidden=true}
+    if(pin.value===PIN){try{sessionStorage.setItem('hppOk','h2')}catch(_){}g.hidden=true}
     else{document.getElementById('pinMsg').textContent='PIN salah.';pin.value=''}
   });
 });

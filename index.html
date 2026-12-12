@@ -141,11 +141,11 @@ const $=s=>document.querySelector(s);
 /* PIN: pakai kunci sessionStorage yang sama (hppOk) dengan halaman lain,
    jadi sekali buka di sini, Aplikasi HPP dan Menu Promo tidak minta PIN lagi. */
 function unlock(){$('#gate').hidden=true}
-let ok=false;try{ok=sessionStorage.getItem('hppOk')==='1'}catch(_){}
+let ok=false;try{ok=sessionStorage.getItem('hppOk')==='h2'}catch(_){}
 if(ok)unlock();else setTimeout(()=>$('#pin').focus(),50);
 $('#gateForm').addEventListener('submit',e=>{
   e.preventDefault();
-  if($('#pin').value===PIN){try{sessionStorage.setItem('hppOk','1')}catch(_){}unlock()}
+  if($('#pin').value===PIN){try{sessionStorage.setItem('hppOk','h2')}catch(_){}unlock()}
   else{$('#pinMsg').textContent='PIN salah.';$('#pin').value=''}
 });
 $('#lock').addEventListener('click',()=>{try{sessionStorage.removeItem('hppOk')}catch(_){}location.reload()});

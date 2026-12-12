@@ -264,8 +264,8 @@ async function loadLive(){
   LIVE='Data live dari Google Sheet · '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});all()}
  catch(err){$('#sub').textContent=base+' · data live gagal dimuat ('+err.message+')'}}
 function unlock(){$('#gate').hidden=true;all();loadLive()}
-$('#gateForm').addEventListener('submit',e=>{e.preventDefault();if($('#pin').value===PIN){try{sessionStorage.setItem('hppOk','1')}catch(_){}unlock()}else{$('#pinMsg').textContent='PIN salah.';$('#pin').value=''}});
-let ok=false;try{ok=sessionStorage.getItem('hppOk')==='1'}catch(_){}
+$('#gateForm').addEventListener('submit',e=>{e.preventDefault();if($('#pin').value===PIN){try{sessionStorage.setItem('hppOk','h2')}catch(_){}unlock()}else{$('#pinMsg').textContent='PIN salah.';$('#pin').value=''}});
+let ok=false;try{ok=sessionStorage.getItem('hppOk')==='h2'}catch(_){}
 if(ok)unlock();else{idx();setTimeout(()=>$('#pin').focus(),50)}
 }
 </script>
