@@ -23,6 +23,14 @@ button{cursor:pointer}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="theme-color" content="#150F0B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HPP Hisana">
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </head>
 <body>
 
@@ -39,7 +47,7 @@ button{cursor:pointer}
 <div id="gate"><form id="gateForm">
 <h1>HPP Hisana</h1>
 <p>Masukkan PIN untuk membuka data HPP.</p>
-<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN">
+<input id="pin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" aria-label="PIN">
 <button type="submit">Buka</button>
 <div id="pinMsg" role="status"></div>
 </form></div>
@@ -99,7 +107,7 @@ tbody tr.go:hover{background:var(--card)}
 <button role="tab" id="t-menu" aria-selected="true">Menu dan HPP</button>
 <button role="tab" id="t-bahan" aria-selected="false">Harga bahan</button>
 <span class="sp"></span>
-<a class="upd" href="Dashboard_Harga_Menu_Hisana.html">Harga Menu</a><a class="upd" href="Menu_Promo_Hisana.html">Menu Promo</a><label class="upd" for="fx">Perbarui data (.xlsx)</label><input id="fx" type="file" accept=".xlsx" hidden>
+<a class="upd" href="index.html">Beranda</a><a class="upd" href="Dashboard_Harga_Menu_Hisana.html">Harga Menu</a><a class="upd" href="Menu_Promo_Hisana.html">Menu Promo</a><label class="upd" for="fx">Perbarui data (.xlsx)</label><input id="fx" type="file" accept=".xlsx" hidden>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -140,7 +148,7 @@ dialog::backdrop{background:rgba(21,15,11,.6)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const PIN='2026';
+const PIN='Hisana2026';
 // Link "Publish to web" database HPP, format Microsoft Excel (.xlsx), "Seluruh dokumen".
 const PUB_XLSX='https://docs.google.com/spreadsheets/d/e/2PACX-1vSt8bnKbTQ3GQ3mXfLRcmihbAxrBXp45Mxl7qM776SPcfMhVgSUTC0r-FAvgZRWkCuLaUhzHQCM5IaX/pub?output=xlsx';
 const $=s=>document.querySelector(s);

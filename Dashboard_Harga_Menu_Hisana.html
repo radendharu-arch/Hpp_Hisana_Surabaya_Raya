@@ -91,8 +91,33 @@ tr.link td.menu{text-decoration:underline;text-decoration-color:var(--ash);text-
 @media (max-width:700px){header,main{padding-left:14px;padding-right:14px}th,td{padding:7px 8px}.hide-m{display:none}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
+<meta name="theme-color" content="#150F0B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HPP Hisana">
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<style>
+#gate{position:fixed;inset:0;z-index:100;background:#150F0B;color:#FBF1E0;display:grid;place-items:center;padding:24px}
+#gate[hidden]{display:none}
+#gate form{width:min(340px,100%);display:grid;gap:14px;text-align:center}
+#gate h1{font-size:32px;line-height:1.05;margin:0}
+#gate p{margin:0;color:#cdb9a3}
+#gate input{min-height:48px;border-radius:12px;border:1px solid rgba(251,241,224,.25);background:#1E1610;color:#FBF1E0;text-align:center;font:20px 'Space Mono',monospace;letter-spacing:.2em}
+#gate button{min-height:48px;border:0;border-radius:12px;background:#E2311D;color:#fff;font-weight:600;font-size:17px;cursor:pointer}
+#pinMsg{min-height:1.4em;color:#ff7b66}
+</style>
 </head>
 <body>
+<div id="gate"><form id="gateForm">
+<h1>Harga Menu</h1>
+<p>Masukkan PIN untuk membuka.</p>
+<input id="pin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" aria-label="PIN">
+<button type="submit">Buka</button>
+<div id="pinMsg" role="status"></div>
+</form></div>
 <header>
   <div class="hrow">
     <div>
@@ -100,6 +125,7 @@ tr.link td.menu{text-decoration:underline;text-decoration-color:var(--ash);text-
       <div class="sub" id="sub"></div>
     </div>
     <div class="actions">
+      <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Beranda</a>
       <a class="btn" href="Aplikasi_HPP_Hisana.html" style="text-decoration:none;display:inline-flex;align-items:center">Aplikasi HPP</a>
       <a class="btn" href="Menu_Promo_Hisana.html" style="text-decoration:none;display:inline-flex;align-items:center">Menu Promo</a>
       <button class="btn pri" id="bUpHarga" type="button">Upload Harga (.xlsx)</button>
@@ -510,6 +536,21 @@ $('#hmode').addEventListener('input',()=>{fillHKat();renderHpp();});
 ['#hq','#hkat','#hOnly','#hLow'].forEach(s=>$(s).addEventListener('input',renderHpp));
 
 renderAll(); loadHppSheet();
+</script>
+<script>
+/* PIN: kunci sessionStorage hppOk dipakai bersama halaman lain.
+   Dijalankan setelah DOMContentLoaded supaya TEMPLATE (Download HTML Terbaru) tetap menyimpan gerbang PIN dalam keadaan terkunci. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const PIN='Hisana2026',g=document.getElementById('gate'),pin=document.getElementById('pin');
+  let ok=false;try{ok=sessionStorage.getItem('hppOk')==='1'}catch(_){}
+  if(ok){g.hidden=true;return}
+  setTimeout(()=>pin.focus(),50);
+  document.getElementById('gateForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(pin.value===PIN){try{sessionStorage.setItem('hppOk','1')}catch(_){}g.hidden=true}
+    else{document.getElementById('pinMsg').textContent='PIN salah.';pin.value=''}
+  });
+});
 </script>
 </body>
 </html>

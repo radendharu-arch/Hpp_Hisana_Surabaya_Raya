@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HPP Hisana Surabaya Raya</title>
+<meta name="description" content="Aplikasi HPP, harga menu per zona, dan pembuat menu promo Hisana Surabaya Raya.">
+<meta name="theme-color" content="#150F0B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HPP Hisana">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--char:#150F0B;--char2:#1E1610;--char3:#2A1F17;--paper:#FBF1E0;--ash:#D6C6B3;--dim:#8E7B69;--ember:#E2311D;--gold:#F5A91C;--teal:#4C8C86;--line:rgba(251,241,224,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{min-height:100dvh;background:var(--char);color:var(--ash);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.mono{font-family:'Space Mono',ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 28px;text-align:center;background:radial-gradient(ellipse 70% 60% at 50% 0,rgba(226,49,29,.22),transparent 70%)}
+header img{width:min(240px,62vw);height:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.45))}
+h1{margin:0;color:var(--paper);font:800 clamp(26px,5vw,38px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.sub{margin:8px 0 0;color:var(--dim);font-size:.95rem}
+.zona{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.zona span{font-size:.72rem;letter-spacing:.06em;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ash)}
+.zona b{color:var(--gold);font-weight:700}
+
+main{padding:8px 0 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 20px 20px;background:var(--char2);border:1px solid var(--line);border-radius:14px;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.card::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.card:hover{transform:translateY(-2px);border-color:rgba(245,169,28,.45);background:var(--char3)}
+.card .tag{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.card h2{margin:0;color:var(--paper);font:700 1.3rem/1.2 'Bricolage Grotesque',sans-serif}
+.card p{margin:0;font-size:.9rem;color:var(--ash)}
+.card .go{margin-top:auto;padding-top:6px;font-size:.82rem;color:var(--gold);font-weight:600}
+
+.install{margin-top:22px;padding:18px 20px;border:1px dashed rgba(245,169,28,.45);border-radius:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.install[hidden]{display:none}
+.install h3{margin:0 0 4px;color:var(--paper);font:700 1.05rem 'Bricolage Grotesque',sans-serif}
+.install p{margin:0;font-size:.86rem}
+.btn{border:0;border-radius:10px;padding:11px 18px;background:var(--ember);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ash)}
+ol{margin:6px 0 0;padding-left:20px;font-size:.86rem}
+
+footer{padding:0 0 28px;text-align:center;font-size:.75rem;color:var(--dim)}
+footer button{background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font-size:.75rem}
+
+#gate{position:fixed;inset:0;z-index:50;background:var(--char);display:grid;place-items:center;padding:24px}
+#gate[hidden]{display:none}
+#gate form{width:min(340px,100%);text-align:center}
+#gate img{width:150px;height:auto;margin-bottom:14px}
+#gate h2{margin:0 0 4px;color:var(--paper);font:700 1.3rem 'Bricolage Grotesque',sans-serif}
+#gate p{margin:0 0 16px;font-size:.9rem;color:var(--dim)}
+#gate input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--char2);text-align:center;font-family:'Space Mono',monospace;font-size:1.3rem;letter-spacing:.4em}
+#gate .btn{width:100%;margin-top:10px}
+#pinMsg{min-height:1.4em;margin-top:8px;color:#ff7b66;font-size:.86rem}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form id="gateForm" autocomplete="off">
+    <img src="logo-hisana.png" alt="Hisana Fried Chicken" width="150" height="76">
+    <h2>HPP Hisana</h2>
+    <p>Masukkan PIN untuk membuka.</p>
+    <input id="pin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" aria-label="PIN" required>
+    <button class="btn" type="submit">Buka</button>
+    <div id="pinMsg" role="alert"></div>
+  </form>
+</div>
+
+<header>
+  <div class="wrap">
+    <img src="logo-hisana.png" alt="Hisana Fried Chicken" width="320" height="163">
+    <h1>HPP Hisana Surabaya Raya</h1>
+    <p class="sub">Hitung HPP, cek harga menu per zona, dan susun menu promo.</p>
+    <div class="zona"><span><b>A</b> Surabaya</span><span><b>B</b> Tuban · Lamongan · Madiun</span><span><b>C</b> Solo</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="cards">
+      <a class="card" href="Aplikasi_HPP_Hisana.html" style="--c:var(--ember)">
+        <span class="tag">HPP</span>
+        <h2>Aplikasi HPP</h2>
+        <p>HPP, harga gerai, margin, dan harga GoFood / Grab / Shopee per zona. Klik menu untuk lihat rincian resep dan harga bahan.</p>
+        <span class="go">Buka →</span>
+      </a>
+      <a class="card" href="Dashboard_Harga_Menu_Hisana.html" style="--c:var(--gold)">
+        <span class="tag">Harga</span>
+        <h2>Harga Menu per Zona</h2>
+        <p>Cek harga menu offline dan online di Zona A, B, C, cek per gerai, plus tab HPP &amp; Margin.</p>
+        <span class="go">Buka →</span>
+      </a>
+      <a class="card" href="Menu_Promo_Hisana.html" style="--c:var(--teal)">
+        <span class="tag">Promo</span>
+        <h2>Menu Promo</h2>
+        <p>Susun paket, diskon, dan tebus murah. Analisa margin otomatis, lalu cetak / simpan PDF untuk manajemen.</p>
+        <span class="go">Buka →</span>
+      </a>
+    </div>
+
+    <section class="install" id="install" hidden aria-labelledby="insT">
+      <div>
+        <h3 id="insT">Pasang sebagai aplikasi</h3>
+        <p id="insTxt">Biar bisa dibuka langsung dari layar utama HP atau laptop, tanpa ketik alamat.</p>
+        <ol id="iosSteps" hidden>
+          <li>Buka halaman ini di <b>Safari</b>.</li>
+          <li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li>
+          <li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li>
+        </ol>
+      </div>
+      <button class="btn" id="insBtn" type="button" hidden>Pasang Aplikasi</button>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Data harga bahan, resep, dan HPP diambil live dari database Google Sheet. · <button type="button" id="lock">Kunci</button></div>
+</footer>
+
+<script>
+const PIN='Hisana2026';
+const $=s=>document.querySelector(s);
+
+/* PIN: pakai kunci sessionStorage yang sama (hppOk) dengan halaman lain,
+   jadi sekali buka di sini, Aplikasi HPP dan Menu Promo tidak minta PIN lagi. */
+function unlock(){$('#gate').hidden=true}
+let ok=false;try{ok=sessionStorage.getItem('hppOk')==='1'}catch(_){}
+if(ok)unlock();else setTimeout(()=>$('#pin').focus(),50);
+$('#gateForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('#pin').value===PIN){try{sessionStorage.setItem('hppOk','1')}catch(_){}unlock()}
+  else{$('#pinMsg').textContent='PIN salah.';$('#pin').value=''}
+});
+$('#lock').addEventListener('click',()=>{try{sessionStorage.removeItem('hppOk')}catch(_){}location.reload()});
+
+/* Install (PWA) */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+if(!standalone){
+  if(isIOS){
+    $('#install').hidden=false;$('#iosSteps').hidden=false;
+    $('#insTxt').textContent='Di iPhone / iPad, pasangnya lewat Safari:';
+  }
+  addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();deferred=e;
+    $('#install').hidden=false;$('#insBtn').hidden=false;
+  });
+  $('#insBtn').addEventListener('click',async()=>{
+    if(!deferred)return;
+    deferred.prompt();
+    await deferred.userChoice;deferred=null;$('#install').hidden=true;
+  });
+  addEventListener('appinstalled',()=>{$('#install').hidden=true});
+}
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "HPP Hisana Surabaya Raya",
+  "short_name": "HPP Hisana",
+  "description": "Aplikasi HPP, harga menu per zona, dan pembuat menu promo Hisana Surabaya Raya.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "id",
+  "background_color": "#150F0B",
+  "theme_color": "#150F0B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Aplikasi HPP", "url": "./Aplikasi_HPP_Hisana.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Harga Menu per Zona", "url": "./Dashboard_Harga_Menu_Hisana.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Menu Promo", "url": "./Menu_Promo_Hisana.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

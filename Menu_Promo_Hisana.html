@@ -137,19 +137,27 @@ dialog::backdrop{background:rgba(21,15,11,.6)}
  #rep .pb{break-before:page}
 }
 </style>
+<meta name="theme-color" content="#150F0B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HPP Hisana">
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </head>
 <body>
 <div id="gate"><form id="gateForm">
 <h1>Menu Promo Hisana</h1>
 <p>Masukkan PIN untuk membuka.</p>
-<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN">
+<input id="pin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" aria-label="PIN">
 <button type="submit">Buka</button>
 <div id="pinMsg" role="status"></div>
 </form></div>
 
 <header class="band"><div class="wrap top">
 <div><h1>Menu Promo Hisana</h1><div class="sub" id="sub">Memuat data HPP…</div></div>
-<nav aria-label="Aplikasi lain"><a href="Dashboard_Harga_Menu_Hisana.html">Harga Menu</a><a href="Aplikasi_HPP_Hisana.html">Aplikasi HPP</a><label for="fx">Perbarui data (.xlsx)</label><input id="fx" type="file" accept=".xlsx" hidden></nav>
+<nav aria-label="Aplikasi lain"><a href="index.html">Beranda</a><a href="Dashboard_Harga_Menu_Hisana.html">Harga Menu</a><a href="Aplikasi_HPP_Hisana.html">Aplikasi HPP</a><label for="fx">Perbarui data (.xlsx)</label><input id="fx" type="file" accept=".xlsx" hidden></nav>
 </div></header>
 
 <main class="band"><div class="wrap layout">
@@ -180,7 +188,7 @@ dialog::backdrop{background:rgba(21,15,11,.6)}
 <script>
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const PIN='2026';
+const PIN='Hisana2026';
 // Link "Publish to web" database HPP, format Microsoft Excel (.xlsx), "Seluruh dokumen".
 const PUB_XLSX='https://docs.google.com/spreadsheets/d/e/2PACX-1vSt8bnKbTQ3GQ3mXfLRcmihbAxrBXp45Mxl7qM776SPcfMhVgSUTC0r-FAvgZRWkCuLaUhzHQCM5IaX/pub?output=xlsx';
 const $=s=>document.querySelector(s);
