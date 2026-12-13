@@ -121,6 +121,8 @@ body.dirty #toast{bottom:84px}
 #rep{background:#fff;color:#1d1611;border-radius:16px;border:1.5px solid var(--line);padding:clamp(18px,4vw,44px);max-width:900px}
 #rep h1{font-size:28px;line-height:1.15;margin:0 0 6px}
 #rep .meta{color:#6b5a4b;font-size:14px;margin-bottom:18px}
+#rep section.setrep{border-top:3px solid #1d1611;margin-top:44px;padding-top:30px}
+.repsc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px}.repsc select{font:inherit;font-weight:500;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-width:240px}
 #rep h2{font-size:20px;margin:28px 0 8px;padding-top:14px;border-top:2px solid #1d1611}
 #rep h3{font-size:17px;margin:20px 0 6px}
 #rep p{margin:6px 0}
@@ -146,6 +148,7 @@ body.dirty #toast{bottom:84px}
  #rep h2{break-after:avoid}
  #rep tr{break-inside:avoid}
  #rep .pb{break-before:page}
+ #rep section.setrep{border-top:0;margin-top:0;padding-top:0}
 }
 </style>
 <meta name="theme-color" content="#150F0B">
@@ -312,6 +315,21 @@ function calc(it,z,s){
   r.lB=r.minB*r.mB;if(r.lP!=null){r.lT=r.lB+r.lP;r.mT=r.lT/(r.minB+promo);r.subsidi=r.lP<0?-r.lP:0}}
  return r}
 const mcls=(m,t)=>m==null?'':m<0?'b':m<t?'y':'g';
+/* Laporan / PDF: satu set, semua set dalam satu acara, atau semua set. */
+let REPSC='set';
+function setsFor(sc,s){if(sc==='acara')return SETS.filter(x=>x.acara===s.acara);if(sc==='semua')return ACARA.flatMap(a=>SETS.filter(x=>x.acara===a)).concat(SETS.filter(x=>!ACARA.includes(x.acara)));return[s]}
+function setSum(x){const z=x.zona,T=(x.target??35)/100,ms=[];
+ for(const it of x.items){const r=calc(it,z,x);if(it.tipe==='tebus'){if(r.mT!=null)ms.push(r.mT)}else if(isOL(x))olCalc(it,x,r).forEach(o=>{if(o.m!=null)ms.push(o.m)});else if(r.mP!=null)ms.push(r.mP)}
+ return{n:x.items.length,lo:ms.length?Math.min(...ms):null,hi:ms.length?Math.max(...ms):null,T,below:ms.filter(m=>m<T).length,cnt:ms.length}}
+function repTitle(sc,s){return sc==='set'?(s.nama||'Set promo'):sc==='acara'?'Laporan '+(s.acara||'Promo'):'Laporan Semua Promo'}
+function reportScope(sc,s){if(sc==='set')return report(s);const L=setsFor(sc,s);
+ const d=new Date(),tg=d.getDate()+' '+d.toLocaleString('id-ID',{month:'long'})+' '+d.getFullYear();
+ const jenis=x=>isTB(x)?'margin transaksi':isOL(x)?'margin setelah komisi':'margin promo';
+ let h=`<h1>${esc(repTitle(sc,s))} – Hisana Surabaya Raya</h1><div class="meta">${L.length} set promo${sc==='acara'?' · acara '+esc(s.acara):''} · dibuat ${tg} · data HPP ${esc(D.upd||'-')}</div>
+ <h2>Daftar set</h2><p class="cap">Margin: paket = margin promo; tebus murah = margin per transaksi; promo online = margin setelah komisi. Warna dibanding target margin masing-masing set.</p>
+ <div class="scroll"><table><thead><tr><th>No</th><th>Set promo</th>${sc==='semua'?'<th>Acara</th>':''}<th>Zona</th><th class="r">Menu</th><th class="r">Margin</th><th class="r">Target</th></tr></thead><tbody>`+
+ L.map((x,i)=>{const m=setSum(x);return`<tr><td>${i+1}</td><td>${esc(x.nama||'Set tanpa nama')}${x.periode?`<br><small style="color:#6b5a4b">${esc(x.periode)}</small>`:''}</td>${sc==='semua'?`<td>${esc(x.acara||'-')}</td>`:''}<td>${esc(x.zona)}</td><td class="r num">${m.n}</td><td class="r num ${mcls(m.lo,m.T)}">${m.lo==null?'–':m.lo===m.hi?pc(m.lo):pc(m.lo)+' – '+pc(m.hi)}<br><small style="color:#6b5a4b">${jenis(x)}${m.below?` · ${m.below} di bawah target`:''}</small></td><td class="r num">${pc(m.T)}</td></tr>`}).join('')+'</tbody></table></div>';
+ return h+L.map(x=>`<section class="setrep pb">${report(x)}</section>`).join('')}
 
 /* ---------- daftar set ---------- */
 function renderSets(){
@@ -347,7 +365,9 @@ function renderEd(){
  if(VIEW==='susun'){
   h+=s.items.map((it,i)=>itemCard(it,i,s)).join('')||`<div class="empty">${isTB(s)?'Belum ada tebus murah di set ini.':'Belum ada menu di set ini.'}</div>`;
   h+=`<div class="bar2">${isTB(s)?'<button class="btn pri" data-act="addt">+ Tebus murah</button>':`<button class="btn pri" data-act="addp">+ ${isOL(s)?'Menu online':'Paket / diskon menu'}</button>`}</div>`;
- }else h+=`<div id="repWrap"><div id="rep">${report(s)}</div></div>`;
+ }else{const nA=SETS.filter(x=>x.acara===s.acara).length;if(REPSC==='acara'&&!s.acara)REPSC='set';
+  h+=`<div class="bar2"><label class="repsc">Isi laporan / PDF <select data-repsc><option value="set" ${REPSC==='set'?'selected':''}>Set ini saja</option><option value="acara" ${REPSC==='acara'?'selected':''}>Semua set acara ${esc(s.acara||'-')} (${nA} set)</option><option value="semua" ${REPSC==='semua'?'selected':''}>Semua set promo (${SETS.length} set)</option></select></label></div>`;
+  h+=`<div id="repWrap"><div id="rep">${reportScope(REPSC,s)}</div></div>`}
  $('#ed').innerHTML=h;
 }
 function compRows(it,s){const r=calc(it,s.zona,s);return r.comps.map((x,j)=>`<tr><td>${esc(x.n)}<span class="kt">${esc(x.c.k)} · ${x.c.t==='m'?'menu':'bahan ('+esc(x.b?x.b.sat:'')+')'}</span></td>
@@ -482,10 +502,6 @@ function report(s){if(isOL(s))return reportOL(s);
  if(Tb.length){h+=`<h2>Tebus murah</h2><p class="cap">Laba 1 transaksi = minimal belanja × asumsi margin belanja + (harga tebus − HPP item tebusan). Margin transaksi = laba ÷ (minimal belanja + harga tebus).${(()=>{const v=votCalc(s);return v&&v.vot?` Dasar minimal belanja: VOT rata-rata ${esc(v.label)} ${esc(v.perL)} Rp${rp(v.vot)} per transaksi (${v.n} gerai), dinaikkan ${fx(v.naik)}% dan dibulatkan ke atas ke ribuan = rekomendasi Rp${rp(v.saran)}.`:''})()}</p>
   <div class="scroll"><table><thead><tr><th>Item tebusan</th><th class="r">Min. belanja (Rp)</th><th class="r">× VOT</th><th class="r">Normal (Rp)</th><th class="r">Tebus (Rp)</th><th class="r">HPP (Rp)</th><th class="r">Laba item (Rp)</th><th class="r">Asumsi margin belanja</th><th class="r">Laba 1 transaksi (Rp)</th><th class="r">Margin transaksi</th></tr></thead><tbody>`+
   Tb.map(({it,r})=>`<tr><td>${esc(it.nama)}</td><td class="r num">${rp(r.minB)}</td><td class="r num">${r.minX?fx(r.minX)+'×':'–'}</td><td class="r num">${rp(r.normal||null)}</td><td class="r num">${rp(r.promo||null)}</td><td class="r num">${rp(r.hpp)}</td><td class="r num ${r.lP!=null&&r.lP<0?'b':''}">${rp(r.lP)}</td><td class="r num">${pc(r.mB)}</td><td class="r num">${rp(r.lT)}</td><td class="r num ${mcls(r.mT,T)}">${pc(r.mT)}</td></tr>`).join('')+'</tbody></table></div>'}
- // online
- const on=D.plat.filter(p=>p.on),PO=R.filter(x=>x.r.promo>0&&x.it.tipe!=='tebus');
- if(!isBO(s)&&PO.length&&on.length){h+=`<h2>Kalau promo juga dijalankan di online</h2><p class="cap">Harga jual = harga promo ÷ (1 − komisi), dibulatkan ke atas, sama dengan rumus harga online di database. Margin = (diterima gerai − HPP) ÷ harga jual.</p><div class="scroll"><table><thead><tr><th>Menu</th>${on.map(p=>`<th class="r">${esc(p.n)} (Rp)</th><th class="r">Margin</th>`).join('')}</tr></thead><tbody>`+
-  PO.map(({it,r})=>`<tr><td>${esc(it.nama)}</td>${on.map(p=>{const o=onl(p.n,r.promo);const m=o&&r.hpp!=null?(o.got-r.hpp)/o.fin:null;return`<td class="r num">${o?rp(o.fin):'–'}</td><td class="r num ${mcls(m,T)}">${pc(m)}</td>`}).join('')}</tr>`).join('')+'</tbody></table></div>'}
  // analisa
  h+='<h2>Analisa per menu</h2>'+R.map(({it,r})=>`<div class="blk"><h3>${esc(it.nama)}</h3>${analisa(it,s,r)}</div>`).join('');
  // detail
@@ -510,7 +526,8 @@ document.addEventListener('input',e=>{const t=e.target,s=cur();
  if(t.dataset.c!=null){const{c,it}=findIt(t);if(!it)return;it.komp[+t.dataset.c].q=t.value===''?0:+t.value;save();refresh(c);return}
  if(t.hasAttribute('data-add')){const res=t.nextElementSibling,L=search(t.value);res.hidden=!L.length;res.innerHTML=L.map(x=>`<button type="button" data-pick="${x.t}|${esc(x.k)}">${x.f?`<img src="${x.f}" alt="">`:''}<span>${esc(x.n)}<span class="kt">${esc(x.k)} · ${esc(x.s)}</span></span><span class="tg">${x.t==='m'?'menu':'bahan'}</span></button>`).join('');return}
 });
-document.addEventListener('change',e=>{if(e.target.dataset.plat){const s=cur();const set=new Set(olPlats(s).map(p=>p.n));e.target.checked?set.add(e.target.dataset.plat):set.delete(e.target.dataset.plat);s.plats=D.plat.map(p=>p.n).filter(n=>set.has(n));save();refreshAll();return}
+document.addEventListener('change',e=>{if(e.target.matches('[data-repsc]')){REPSC=e.target.value;renderEd();return}
+ if(e.target.dataset.plat){const s=cur();const set=new Set(olPlats(s).map(p=>p.n));e.target.checked?set.add(e.target.dataset.plat):set.delete(e.target.dataset.plat);s.plats=D.plat.map(p=>p.n).filter(n=>set.has(n));save();refreshAll();return}
  if(e.target.dataset.s==='acara'||e.target.dataset.s==='zona'){const s=cur();s[e.target.dataset.s]=e.target.value;save();renderAll()}});
 document.addEventListener('click',e=>{const t=e.target;
  const hb=t.closest('[data-hapus]');if(hb){hapusSet(hb.dataset.hapus);return}
@@ -527,7 +544,7 @@ document.addEventListener('click',e=>{const t=e.target;
  if(act==='saveset')return simpanSet();
  if(act==='dupset'){const n=clone(s);n.id=uid();n.nama+=' (salinan)';n.items.forEach(i=>i.id=uid());SETS.unshift(n);CUR=n.id;DIRTY.add(n.id);renderAll();updSaveBar();toast('Set diduplikat. Klik Simpan untuk menyimpan salinannya.');return}
  if(act==='delset')return hapusSet(s.id);
- if(act==='print'){VIEW='laporan';renderAll();const old=document.title;document.title='Menu Promo - '+(s.nama||'Hisana');setTimeout(()=>{window.print();document.title=old},150);return}
+ if(act==='print'){VIEW='laporan';renderAll();const old=document.title;document.title='Menu Promo - '+repTitle(REPSC,s)+(REPSC==='set'?'':' ('+setsFor(REPSC,s).length+' set)');setTimeout(()=>{window.print();document.title=old},150);return}
  const{it}=findIt(a);if(!it)return;const i=s.items.indexOf(it);
  if(act==='del'){if(!confirm(`Hapus "${it.nama||'menu ini'}" dari set?`))return;s.items.splice(i,1);save();renderAll();return}
  if(act==='dup'){const n=JSON.parse(JSON.stringify(it));n.id=uid();n.nama+=' (salinan)';s.items.splice(i+1,0,n);save();renderAll();return}
