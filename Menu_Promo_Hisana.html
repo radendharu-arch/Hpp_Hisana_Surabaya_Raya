@@ -372,11 +372,11 @@ const normG=x=>String(x??'').replace(/ /g,' ').replace(/\s+/g,' ').trim().toUpp
 const capW=x=>x.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
 function gerZ(row){const g=VOT.gz[normG(row[0])];if(g)return g;return row[1]==='LATUBOMASO'?[null,null]:['A',row[1]==='SIDOARJO'?'Sidoarjo':null]}
 function votGroups(){const R=new Set(),K=new Set();for(const r of VOT.rows){R.add(r[1]);const k=gerZ(r)[1];if(k)K.add(k)}
- return[...['A','B','C'].map(z=>['Z:'+z,'Zona '+z+' (semua gerai)']),...[...R].sort().map(a=>['R:'+a,'Area '+capW(a)]),...[...K].sort().map(k=>['K:'+k,'Kota '+k])]}
+ return[['S:','Semua area Hisana Surabaya Raya'],...['A','B','C'].map(z=>['Z:'+z,'Zona '+z+' (semua gerai)']),...[...R].sort().map(a=>['R:'+a,'Area '+capW(a)]),...[...K].sort().map(k=>['K:'+k,'Kota '+k])]}
 function votMonths(per){const ms=[...new Set(VOT.rows.map(r=>r[2]))].sort((a,b)=>a-b);if(!ms.length)return[];const last=ms[ms.length-1];
  const full=VOT.ongoing?ms.slice(0,-1):ms;if(per==='cur'||!full.length)return[last];if(per==='ytd')return full;return full.slice(-(+per||3))}
 function votCalc(s){if(!s||!VOT.rows.length)return null;const g=s.votG||('Z:'+s.zona),per=s.votPer||'3',naik=s.votNaik==null||s.votNaik===''?10:+s.votNaik,ms=votMonths(per);
- const t=g.slice(0,1),v=g.slice(2),hit=r=>t==='Z'?gerZ(r)[0]===v:t==='R'?r[1]===v:gerZ(r)[1]===v;
+ const t=g.slice(0,1),v=g.slice(2),hit=r=>t==='S'?true:t==='Z'?gerZ(r)[0]===v:t==='R'?r[1]===v:gerZ(r)[1]===v;
  let S=0,N=0;const st=new Set();for(const r of VOT.rows)if(ms.includes(r[2])&&hit(r)){S+=r[3];N+=r[4];st.add(normG(r[0]))}
  if(!N)return{g,naik,ms,vot:null,saran:null,n:0,label:(votGroups().find(x=>x[0]===g)||[g,g])[1]};
  const vot=S/N*1000,last=Math.max(...VOT.rows.map(r=>r[2]));
